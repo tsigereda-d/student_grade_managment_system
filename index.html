@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+
+    <style>
+        body {
+            background: #eeeeff;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: purple;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+
+        h2 {
+            color: purple;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Student Results Portal</h2>
+
+Enter Name:
+<input type="text" id="name">
+
+<br>
+
+<button onclick="result()">Login</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function result() {
+
+    let name = document.getElementById("name").value.toLowerCase().trim();
+
+    let math, physics, geography, history;
+
+    if (name == "meron") {
+        math = 85;
+        physics = 90;
+        geography = 80;
+        history = 75;
+    }
+    else if (name == "yosef") {
+        math = 60;
+        physics = 55;
+        geography = 65;
+        history = 50;
+    }
+    else if (name == "henok") {
+        math = 35;
+        physics = 40;
+        geography = 30;
+        history = 45;
+    }
+    else {
+        document.getElementById("output").innerHTML =
+        "Student Not Found!";
+        return;
+    }
+
+    let total = math + physics + geography + history;
+    let average = total / 4;
+    let gpa = average / 25;
+
+    let grade;
+
+    if (average >= 70) {
+        grade = "GOOD";
+    }
+    else if (average >= 50) {
+        grade = "MIDDLE";
+    }
+    else {
+        grade = "BAD";
+    }
+
+    document.getElementById("output").innerHTML =
+
+    "<h3>Student Results</h3>" +
+    "Math: " + math + "<br>" +
+    "Physics: " + physics + "<br>" +
+    "Geography: " + geography + "<br>" +
+    "History: " + history + "<br><br>" +
+
+    "Total: " + total + "<br>" +
+    "Average: " + average + "<br>" +
+    "GPA: " + gpa.toFixed(2) + "<br>" +
+    "Performance: " + grade;
+
+}
+
+</script>
+
+</body>
+</html>
